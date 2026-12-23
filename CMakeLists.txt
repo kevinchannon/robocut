@@ -122,6 +122,12 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
 	MACOSX_BUNDLE TRUE
 	# A custom Info.plist is used to enable high dpi on OSX.
 	MACOSX_BUNDLE_INFO_PLIST "${CMAKE_SOURCE_DIR}/MacOSXBundleInfo.plist.in"
+	# The identifier must not be empty, otherwise macOS refuses to show native
+	# open/save dialogs. It matches the QSettings domain set in main.cpp.
+	MACOSX_BUNDLE_GUI_IDENTIFIER "com.robocut.${PROJECT_NAME}"
+	MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
+	MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+	MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
 )
 
 if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
