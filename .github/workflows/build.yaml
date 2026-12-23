@@ -42,6 +42,10 @@ jobs:
       - name: Package
         run: cmake --build '${{github.workspace}}/build' --config ${{env.BUILD_TYPE}} --target artefact
 
+      - name: Verify Mac signature
+        run: codesign --verify --deep --strict --verbose=2 '${{github.workspace}}/build/Robocut.app'
+        if: matrix.os == 'macos-latest'
+
       - name: Upload Windows
         uses: actions/upload-artifact@v7
         if: matrix.os == 'windows-latest'

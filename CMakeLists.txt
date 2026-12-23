@@ -181,8 +181,11 @@ if (WIN32)
 elseif (APPLE)
 	# Note there is a slight bug (https://bugreports.qt.io/browse/QTBUG-60324) in macdeployqt
 	# which means we really want the working directory to be the place where the dmg is generated.
+	#
+	# Ad-hoc sign explicitly. Older versions of macdeployqt (e.g. 6.8) don't sign by default,
+	# which leaves an invalid signature and macOS says the downloaded app is damaged.
 	add_custom_target(artefact
-		COMMAND Qt6::macdeployqt "${PROJECT_NAME}.app" "-dmg"
+		COMMAND Qt6::macdeployqt "${PROJECT_NAME}.app" "-dmg" "-codesign=-"
 		COMMAND "${CMAKE_COMMAND}" "-E" "rename" "${CMAKE_BINARY_DIR}/${PROJECT_NAME}.dmg"
 		        "${CMAKE_BINARY_DIR}/${PROJECT_NAME}-${PROJECT_VERSION}.dmg"
 		DEPENDS ${PROJECT_NAME}
